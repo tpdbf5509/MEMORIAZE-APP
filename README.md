@@ -57,4 +57,4 @@ dotnet build src/PhotoMover -c Release -o dist
 - `src/PhotoMover/Windows`: 휴대폰 연결, 드라이브 찾기, 음성
 - `src/PhotoMover/Screens`: 화면
 
-휴대폰 연결에는 [MediaDevices](https://github.com/Bassman2/MediaDevices)(MIT)를 씁니다.
+휴대폰 연결에는 [MediaDevices](https://github.com/Bassman2/MediaDevices)(MIT)를, 글꼴은 [프리텐다드](https://github.com/orioncactus/pretendard)(SIL OFL 1.1)를 씁니다.

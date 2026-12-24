@@ -11,7 +11,7 @@ namespace PhotoMover.Screens
     /// <summary>자간을 줄여 그리는 글자입니다. WPF에는 자간 설정이 없어 한 글자씩 놓습니다. 줄은 띄어쓰기에서만 바꿉니다.</summary>
     public sealed class TightText : FrameworkElement
     {
-        static readonly FontFamily Font = new FontFamily("Malgun Gothic, Segoe UI, Segoe UI Symbol");
+        static readonly FontFamily Font = Fonts.Load();
         const double Tracking = -0.02;
 
         readonly double size, lineHeight;
@@ -27,7 +27,7 @@ namespace PhotoMover.Screens
             this.size = size;
             this.brush = brush;
             this.lineHeight = lineHeight;
-            typeface = new Typeface(Font, FontStyles.Normal, bold ? FontWeights.Bold : FontWeights.Normal, FontStretches.Normal);
+            typeface = new Typeface(Font, FontStyles.Normal, bold ? FontWeights.Bold : FontWeights.Medium, FontStretches.Normal);
             HorizontalAlignment = HorizontalAlignment.Left;
         }
 

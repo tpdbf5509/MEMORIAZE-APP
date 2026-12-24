@@ -30,6 +30,7 @@ namespace PhotoMover.Windows
                         Title = (external ? "외장하드" : "컴퓨터의 다른 저장 공간") + $" ({label})",
                         Root = drive.Name,
                         FreeBytes = drive.AvailableFreeSpace,
+                        TotalBytes = drive.TotalSize,
                         IsExternal = external,
                         HasFourGigabyteLimit = drive.DriveFormat.StartsWith("FAT", StringComparison.OrdinalIgnoreCase),
                     });
@@ -41,7 +42,8 @@ namespace PhotoMover.Windows
             }
 
             var computer = ComputerFolder();
-            places.Add(new Place { Title = "이 컴퓨터", Root = computer, FreeBytes = FreeBytes(computer) });
+            var home = new DriveInfo(Path.GetPathRoot(computer));
+            places.Add(new Place { Title = "이 컴퓨터", Root = computer, FreeBytes = home.AvailableFreeSpace, TotalBytes = home.TotalSize });
             return places.OrderByDescending(p => p.IsExternal).ToList();
         }
 

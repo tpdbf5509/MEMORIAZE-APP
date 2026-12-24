@@ -22,6 +22,7 @@ namespace PhotoMover.Core
         public string Title;
         public string Root;
         public long FreeBytes;
+        public long TotalBytes;
         public bool IsExternal;
         /// <summary>FAT32로 된 외장하드에는 4GB가 넘는 파일을 넣을 수 없습니다.</summary>
         public bool HasFourGigabyteLimit;
