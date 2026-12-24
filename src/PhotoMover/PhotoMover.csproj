@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>10</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>사진옮기기</AssemblyName>
+    <RootNamespace>PhotoMover</RootNamespace>
+    <AssemblyTitle>사진 옮기기</AssemblyTitle>
+    <Product>사진 옮기기</Product>
+    <Version>1.0.0</Version>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <DebugType>embedded</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <SatelliteResourceLanguages>none</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="MediaDevices" Version="1.10.0" GeneratePathProperty="true" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Speech" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <!-- 실행 파일 하나만 전달하면 되도록 DLL을 안에 넣습니다. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(PkgMediaDevices)/lib/net48/MediaDevices.dll" LogicalName="MediaDevices.dll" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,41 @@
+name: 만들기와 시험
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: 시험
+        run: dotnet test tests/PhotoMover.Tests
+      - name: 만들기
+        run: dotnet build src/PhotoMover -c Release -o dist
+      - name: 실행 파일이 혼자서 열리는지 확인
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory alone, phone | Out-Null
+          Copy-Item dist/사진옮기기.exe alone/
+          foreach ($mode in @(@(), @('--demo', "$PWD\phone"))) {
+            $start = @{ FilePath = "$PWD\alone\사진옮기기.exe"; PassThru = $true }
+            if ($mode.Count) { $start.ArgumentList = $mode }
+            $app = Start-Process @start
+            Start-Sleep 10
+            $app.Refresh()
+            if ($app.HasExited) { throw "프로그램이 바로 꺼졌습니다. ($($app.ExitCode))" }
+            if ($app.MainWindowTitle -ne '사진 옮기기') { throw "창이 열리지 않았습니다." }
+            Stop-Process $app
+            $app.WaitForExit()
+          }
+          $log = "$env:LOCALAPPDATA\사진옮기기\기록.txt"
+          if (Test-Path $log) { Get-Content $log; throw "실행 중 오류가 기록됐습니다." }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 사진옮기기
+          path: dist/사진옮기기.exe
